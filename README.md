@@ -10,11 +10,7 @@ Langkah menjalankan (Windows + XAMPP):
 1. Salin folder proyek ke `C:\xampp\htdocs\supplier4` atau set VirtualHost ke folder ini.
 2. Buka phpMyAdmin atau command line MySQL, lalu impor `supplier_swara.sql` (termasuk data awal):
 
-```sql
--- di phpMyAdmin: import file db.sql
--- atau di shell mysql:
-mysql -u root -p < path_to/db.sql
-```
+
 
 3. Pastikan `config.php` mengarah ke credential MySQL Anda (default root, password kosong)
 4. Buka browser: `http://localhost/supplier4/index.php`
