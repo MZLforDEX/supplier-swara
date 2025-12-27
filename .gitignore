@@ -1,0 +1,206 @@
+# ============================================
+# .gitignore untuk Supplier4 SWARA Project
+# ============================================
+
+# ============================================
+# File Konfigurasi & Kredensial
+# ============================================
+# Jangan commit file konfigurasi yang berisi kredensial
+config.php
+.env
+.env.local
+.env.*.local
+*.env
+
+# ============================================
+# File Database & Backup
+# ============================================
+# File SQL mungkin berisi data sensitif
+# Uncomment jika tidak ingin commit file SQL
+# *.sql
+# supplier_swara.sql
+# db_swara.sql
+
+# File backup database
+*.sql.bak
+*.sql.backup
+*.dump
+
+# ============================================
+# File Log & Temporary
+# ============================================
+*.log
+*.tmp
+*.temp
+*.cache
+logs/
+tmp/
+temp/
+cache/
+
+# ============================================
+# File Upload (jika ada folder upload)
+# ============================================
+uploads/
+files/
+storage/
+# Jangan ignore folder uploads jika kosong, hanya file di dalamnya
+# uploads/*
+# !uploads/.gitkeep
+
+# ============================================
+# File Sistem Operasi
+# ============================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# File Editor & IDE
+# ============================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# PhpStorm / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# NetBeans
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Eclipse
+.project
+.classpath
+.settings/
+.metadata/
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================
+# File PHP & Composer
+# ============================================
+# Composer
+/vendor/
+composer.phar
+composer.lock
+
+# PHPUnit
+phpunit.xml
+.phpunit.result.cache
+
+# ============================================
+# File Node.js & NPM (jika menggunakan build tools)
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ============================================
+# File Build & Dist
+# ============================================
+dist/
+build/
+*.min.js
+*.min.css
+
+# ============================================
+# File Backup & Old Files
+# ============================================
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*.swp
+*~
+
+# ============================================
+# File Dokumentasi Build (jika ada)
+# ============================================
+# docs/_build/
+# site/
+
+# ============================================
+# File Testing
+# ============================================
+# tests/_output/
+# tests/_support/_generated/
+# .phpunit.cache/
+
+# ============================================
+# File Lainnya
+# ============================================
+# File zip/archive
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# File screenshot
+screenshots/
+*.png.bak
+*.jpg.bak
+
+# ============================================
+# Catatan:
+# ============================================
+# 1. File config.php diabaikan karena mungkin berisi kredensial database
+#    Buat file config.php.example sebagai template
+#
+# 2. File SQL diabaikan secara opsional (uncomment jika tidak ingin commit)
+#    Biasanya file SQL struktur database boleh di-commit, tapi data sensitif tidak
+#
+# 3. Sesuaikan dengan kebutuhan proyek Anda
+#
+# 4. Untuk file yang perlu di-commit tapi kosong, gunakan .gitkeep:
+#    touch uploads/.gitkeep
+#    git add uploads/.gitkeep
+

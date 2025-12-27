@@ -1,0 +1,25 @@
+<?php
+// DB configuration - adjust if your XAMPP uses a password for root
+// Copy this file to config.php and fill in your database credentials
+
+$DB_HOST = '127.0.0.1';
+$DB_USER = 'root';
+$DB_PASS = '';
+$DB_NAME = 'supplier_swara';
+
+$conn = new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
+if ($conn->connect_errno) {
+    die('Database connection failed: ' . $conn->connect_error);
+}
+
+// Helper: fetch all rows
+function fetch_all($q){
+    global $conn;
+    $res = $conn->query($q);
+    $rows = [];
+    if($res){ while($r = $res->fetch_assoc()) $rows[] = $r; }
+    return $rows;
+}
+
+?>
+

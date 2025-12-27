@@ -1,0 +1,101 @@
+# ============================================
+# Basic Security Rules for Supplier4 SWARA
+# ============================================
+
+# Disable directory listing
+Options -Indexes
+
+# Prevent showing server signature
+ServerSignature Off
+
+# Deny direct access to sensitive files
+<FilesMatch "^(config\.php|db\.sql|supplier_swara\.sql|db_swara\.sql|\.env|composer\.json|composer\.lock)$">
+    Require all denied
+</FilesMatch>
+
+# Deny access to any dotfile (like .git, .env, .htaccess itself)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Allow access to .htaccess file itself (needed for Apache)
+<FilesMatch "^\.htaccess$">
+    Require all granted
+</FilesMatch>
+
+# Protect SQL files from direct access
+<FilesMatch "\.(sql)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security headers (if mod_headers is enabled)
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "no-referrer-when-downgrade"
+    # Strict-Transport-Security is only applicable when using HTTPS
+    # Uncomment the line below if you're using HTTPS
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Prevent access to backup files
+<FilesMatch "\.(bak|backup|old|orig|save|swp|tmp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Enable error pages (optional - uncomment if you have custom error pages)
+# ErrorDocument 404 /404.php
+# ErrorDocument 403 /403.php
+# ErrorDocument 500 /500.php
+
+# Optional: rewrite non-file requests to index.php (uncomment if you want pretty URLs)
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteBase /supplier4/
+#   RewriteCond %{REQUEST_FILENAME} !-f
+#   RewriteCond %{REQUEST_FILENAME} !-d
+#   RewriteRule ^ index.php [L]
+# </IfModule>
+
+# ============================================
+# PHP Configuration (if allowed)
+# ============================================
+# Uncomment these if you want to set PHP settings via .htaccess
+# php_value upload_max_filesize 10M
+# php_value post_max_size 10M
+# php_value max_execution_time 300
+# php_value max_input_time 300
+
+# ============================================
+# NOTES:
+# ============================================
+# 1. To prevent PHP execution in an uploads/ directory, create a separate
+#    .htaccess inside that directory containing: "php_flag engine off"
+#
+# 2. Do not place a <Directory> block in this .htaccess because that directive
+#    is only allowed in server/vhost context.
+#
+# 3. Make sure mod_rewrite, mod_headers, and mod_authz_core are enabled
+#    in your Apache configuration for full functionality.
+#
+# 4. For production, consider adding:
+#    - Rate limiting
+#    - IP whitelisting/blacklisting
+#    - Additional security headers
+#    - HTTPS enforcement
